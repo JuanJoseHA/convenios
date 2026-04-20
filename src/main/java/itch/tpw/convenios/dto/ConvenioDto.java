@@ -22,12 +22,10 @@ public class ConvenioDto {
     private LocalDate fechaInicio;
     private LocalDate fechaFin;
     
-    // Para relacionar con Empresa (input)
     private Long empresaId;
     
-    // Para mostrar nombre de la empresa (output opcional)
     private String nombreEmpresa;
 
-    // Relación Muchos a Muchos
     private List<AsesorExternoDto> asesores;
 }
+

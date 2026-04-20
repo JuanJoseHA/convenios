@@ -11,3 +11,4 @@ public interface ConvenioRepositorio extends JpaRepository<Convenio, Long> {
 	List<Convenio> findByEmpresa_Id(Long id);
 	
 }
+

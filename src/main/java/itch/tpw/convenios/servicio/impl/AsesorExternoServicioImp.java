@@ -53,6 +53,18 @@ public class AsesorExternoServicioImp implements AsesorExternoServicio {
     }
 
     @Override
+    public AsesorExternoDto getAsesoresByAlumnoId(Long alumnoId) {
+        AsesorExterno asesor = asesorRepositorio.findByAlumnoId(alumnoId);
+        if (asesor != null) {
+            AsesorExternoDto dto = AsesorExternoMappear.mapToAsesorExternoDto(asesor);
+            dto.setNombreEmpresa(asesor.getEmpresa().getNombreEmpresa());
+            return dto;
+        } else {
+            throw new ResourceNotFoundException("No se encontró asesor asignado para el alumno ID: " + alumnoId);
+        }
+    }
+
+    @Override
     public AsesorExternoDto updateAsesorExterno(Long id, AsesorExternoDto updateAsesor) {
         AsesorExterno asesor = asesorRepositorio.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("No existe Asesor con ID: " + id));
@@ -67,8 +79,8 @@ public class AsesorExternoServicioImp implements AsesorExternoServicio {
         asesor.setPuesto(updateAsesor.getPuesto());
         asesor.setCorreo(updateAsesor.getCorreo());
         asesor.setTelefono(updateAsesor.getTelefono());
-        
         asesor.setFoto(updateAsesor.getFoto());
+        asesor.setAlumnoId(updateAsesor.getAlumnoId());
 
         AsesorExterno updatedObj = asesorRepositorio.save(asesor);
         return AsesorExternoMappear.mapToAsesorExternoDto(updatedObj);

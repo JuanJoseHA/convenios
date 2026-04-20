@@ -23,7 +23,6 @@ public class EmpresaControlador {
         return new ResponseEntity<>(savedEmpresa, HttpStatus.CREATED);
     }
 
-
     @GetMapping("/{id}")
     public ResponseEntity<EmpresaDto> getEmpresaById(@PathVariable("id") Long id) {
         EmpresaDto empresaDto = empresaServicio.getEmpresaById(id);

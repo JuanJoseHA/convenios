@@ -61,7 +61,7 @@ public class EmpresaServicioImp implements EmpresaServicio {
         return empresaDto;
     }
 
-    // --- NUEVO: Método específico para Asesores ---
+
     @Override
     public EmpresaDto getEmpresaConAsesores(Long id) {
         Empresa empresa = empresaRepositorio.findById(id)
@@ -69,13 +69,11 @@ public class EmpresaServicioImp implements EmpresaServicio {
         
         EmpresaDto empresaDto = EmpresaMappear.mapToEmpresaDto(empresa);
 
-        // 2. Buscamos SOLO sus asesores
         List<AsesorExterno> asesores = asesorExternoRepositorio.findByEmpresa_Id(id);
         List<AsesorExternoDto> asesoresDto = asesores.stream()
                 .map(AsesorExternoMappear::mapToAsesorExternoDto)
                 .collect(Collectors.toList());
-        
-        // 3. Asignamos la lista
+
         empresaDto.setAsesores(asesoresDto);
 
         return empresaDto;
@@ -83,7 +81,6 @@ public class EmpresaServicioImp implements EmpresaServicio {
 
     @Override
     public List<EmpresaDto> getAllEmpresas() {
-        // Lista general (solo datos básicos para no saturar)
         return empresaRepositorio.findAll().stream()
                 .map(EmpresaMappear::mapToEmpresaDto)
                 .collect(Collectors.toList());

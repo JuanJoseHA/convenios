@@ -29,6 +29,7 @@ public class AsesorExterno {
     private String correo;
     private String telefono;
     private String foto;
+    private Long alumnoId;
 
     @ManyToOne
     @JoinColumn(name = "id_empresa", nullable = false)

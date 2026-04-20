@@ -13,8 +13,9 @@ public class AsesorExternoMappear {
                 asesor.getCorreo(),
                 asesor.getTelefono(),
                 asesor.getFoto(),
-                asesor.getEmpresa().getId(), // Obtenemos solo el ID de la relación
-                null // nombreEmpresa (se llena en el Service si es necesario)
+                asesor.getAlumnoId(),
+                asesor.getEmpresa().getId(),
+                asesor.getEmpresa().getNombreEmpresa()
         );
     }
 
@@ -26,7 +27,9 @@ public class AsesorExternoMappear {
                 asesorDto.getCorreo(),
                 asesorDto.getTelefono(),
                 asesorDto.getFoto(),
-                null // La entidad Empresa se asigna en el Service
+                asesorDto.getAlumnoId(),
+                null
         );
     }
 }
+

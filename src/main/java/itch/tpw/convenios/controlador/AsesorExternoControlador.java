@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -17,6 +18,7 @@ import itch.tpw.convenios.dto.AsesorExternoDto;
 import itch.tpw.convenios.servicio.AsesorExternoServicio;
 import lombok.AllArgsConstructor;
 
+@CrossOrigin("*")
 @RestController
 @AllArgsConstructor
 @RequestMapping("/api/asesores")
@@ -40,6 +42,12 @@ public class AsesorExternoControlador {
     public ResponseEntity<List<AsesorExternoDto>> getAllAsesoresExternos() {
         List<AsesorExternoDto> asesores = asesorServicio.getAllAsesoresExternos();
         return ResponseEntity.ok(asesores);
+    }
+
+    @GetMapping("/alumno/{alumnoId}")
+    public ResponseEntity<String> getAsesoresByAlumnoId(@PathVariable("alumnoId") Long alumnoId) {
+        AsesorExternoDto asesor = asesorServicio.getAsesoresByAlumnoId(alumnoId);
+        return ResponseEntity.ok(asesor.getNombre());
     }
 
     @PutMapping("/{id}")

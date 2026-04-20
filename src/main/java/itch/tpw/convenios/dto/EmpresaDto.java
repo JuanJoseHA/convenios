@@ -22,7 +22,7 @@ public class EmpresaDto {
     private String telefono;
     private String correoContacto;
     
-    // Listas para mostrar relaciones (similar a cursos en AlumnoDto)
     private List<ConvenioDto> convenios;
     private List<AsesorExternoDto> asesores;
 }
+

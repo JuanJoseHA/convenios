@@ -18,10 +18,8 @@ public class AsesorExternoDto {
     private String correo;
     private String telefono;
     private String foto;
-    
-    // Para relacionar con Empresa (input)
+    private Long alumnoId;
     private Long empresaId;
-    
-    // Para mostrar nombre de la empresa (output opcional)
     private String nombreEmpresa;
 }
+

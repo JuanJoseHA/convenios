@@ -13,8 +13,8 @@ public class EmpresaMappear {
                 empresa.getDireccion(),
                 empresa.getTelefono(),
                 empresa.getCorreoContacto(),
-                null, // Lista de convenios (se llena en el Service si se requiere)
-                null  // Lista de asesores (se llena en el Service si se requiere)
+                null,
+                null 
         );
     }
 
@@ -29,3 +29,4 @@ public class EmpresaMappear {
         );
     }
 }
+

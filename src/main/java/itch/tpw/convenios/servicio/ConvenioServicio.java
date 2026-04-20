@@ -16,3 +16,4 @@ public interface ConvenioServicio {
     
     void deleteConvenio(Long id);
 }
+
